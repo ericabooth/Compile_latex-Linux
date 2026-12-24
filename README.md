@@ -1,6 +1,6 @@
 # LaTeX Automation Script
 
-A  Linux shell script for automating the multi-step compilation process required for complex LaTeX documents (like the Tufte-style book example provided). A Perl script version is also provided for testing or systems that compile via .pl only.
+A Linux shell script for automating the multi-step compilation process required for complex LaTeX documents (like the Tufte-style book example provided). A Perl script version is also provided for testing or systems that compile via .pl only.
 
 ## 🚀 Overview
 
@@ -36,22 +36,25 @@ The `compile_latex.sh` script automates these 5 steps in one go, using "non-stop
 
 3.  **Result:** The script will:
     -   `cd` into the file's directory (bypassing LaTeX security restrictions on absolute paths).
-    -   Attempt to compile the document 5 times to resolve all dependencies.
+    -   Run `pdflatex` three times. After the first run it also runs `bibtex` when the document has citations, and `makeindex` when it has an index.
     -   Enable `-shell-escape` for advanced features.
     -   Automatically open the resulting PDF.
 
 ## 📁 Included Example
 
-The repository includes `hello.tex`, a comprehensive Tufte-Style book template that utilizes several advanced LaTeX features including:
--   `tufte-book` document class.
+The repository includes `hello.tex`, the sample book from the tufte-latex package (The Tufte-LaTeX Developers, Apache License 2.0). It uses:
+-   The `tufte-book` document class.
 -   Citations and bibliography entries.
--   Complex indices and cross-references.
+-   An index and cross-references.
 -   Margin figures and full-width environments.
 
---
-## 🛠️ Additional Perl Script: compile_latex.pl 
-  This script provides the same  5-pass compilation logic as the shell script but is written
-  entirely in Perl in a non-bash environment 
+The sample book's figures and bibliography file are not included, so it compiles with empty frames or gaps in place of the figures and without a reference list. It is here to show that the script runs every step.
+
+---
+
+## 🛠️ Additional Perl Script: compile_latex.pl
+
+This script does the same steps as the shell script, for systems without Bash.
 
    * Key Feature: Uses Perl's Cwd and File::Basename modules for platform-independent path
      handling.
@@ -60,10 +63,11 @@ The repository includes `hello.tex`, a comprehensive Tufte-Style book template t
    * Security Bypass: Just like the Bash version, it switches directories automatically to ensure
      TeX Live can write its output files correctly.
 
- _ Ex: _ How to use the Perl script/utility:
+Example:
 
-   1 /home/ericbooth/Documents/compile_latex.pl /home/ericbooth/Documents/hello.tex
-
+```bash
+./compile_latex.pl /path/to/hello.tex
+```
 
 ## 👤 Author
 

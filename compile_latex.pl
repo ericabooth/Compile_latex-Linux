@@ -5,7 +5,7 @@ use File::Basename;
 use Cwd 'abs_path';
 
 # compile_latex.pl - Robust LaTeX Compilation Script in Perl
-# Author: Eric A. Booth
+# Author: Eric A. Booth, Sr Researcher, Texas 2036, eric.a.booth@gmail.com
 # Usage: ./compile_latex.pl path/to/filename.tex
 
 my $input_file = $ARGV[0];
